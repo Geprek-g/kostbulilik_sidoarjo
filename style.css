@@ -1,0 +1,2226 @@
+/* ==========================================
+   KOST BU LILIK
+   MODERN LUXURY WEBSITE
+   HTML + CSS + JAVASCRIPT
+========================================== */
+
+/* ==========================================
+   1. RESET & GLOBAL
+========================================== */
+
+:root {
+  --green: #173b2d;
+  --green-dark: #102c21;
+  --green-light: #294c3d;
+
+  --beige: #e8d8bd;
+  --beige-light: #f3ebdf;
+
+  --white: #ffffff;
+  --cream: #faf9f5;
+  --text: #303630;
+  --muted: #858b83;
+  --border: #e7e6df;
+
+  --font-heading: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --shadow: 0 15px 45px rgba(20, 40, 28, 0.08);
+  --transition: 0.35s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #b79562;
+  outline-offset: 4px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: min(1200px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.section-space {
+  padding: 115px 0;
+}
+
+::selection {
+  background: var(--beige);
+  color: var(--green-dark);
+}
+
+
+/* ==========================================
+   2. ANNOUNCEMENT BAR
+========================================== */
+
+.announcement-bar {
+  min-height: 37px;
+  background: var(--green-dark);
+  color: #f8f5ed;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+
+  padding: 7px 20px;
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.announcement-bar a {
+  color: var(--beige);
+  transition: var(--transition);
+}
+
+.announcement-bar a:hover {
+  color: white;
+}
+
+.announcement-bar a span {
+  margin-left: 5px;
+}
+
+
+/* ==========================================
+   3. HEADER & NAVBAR
+========================================== */
+
+.site-header {
+  width: 100%;
+  height: 88px;
+
+  background: rgba(250, 249, 245, 0.96);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  border-bottom: 1px solid rgba(30, 55, 40, 0.08);
+
+  transition: var(--transition);
+}
+
+.header-inner {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--green);
+}
+
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.brand-copy strong {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.brand-copy small {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.nav-link {
+  position: relative;
+
+  font-size: 12px;
+  color: #555d55;
+  font-weight: 500;
+
+  transition: var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--green);
+
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--green);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px 19px;
+
+  background: var(--green);
+  color: white;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  transition: var(--transition);
+}
+
+.nav-contact:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+
+  width: 43px;
+  height: 43px;
+
+  background: transparent;
+  border: 1px solid var(--border);
+
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+
+  width: 19px;
+  height: 2px;
+
+  margin: 5px auto;
+
+  background: var(--green);
+
+  transition: var(--transition);
+}
+
+
+/* ==========================================
+   4. HERO SECTION
+========================================== */
+
+.hero {
+  min-height: 700px;
+  height: min(790px, 85vh);
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+
+  background: var(--green-dark);
+  color: white;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("images/bangunan_depan.jpeg");
+
+  background-size: cover;
+  background-position: center 55%;
+
+  animation: heroZoom 15s ease-in-out infinite alternate;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 29, 20, 0.91) 0%,
+      rgba(10, 29, 20, 0.73) 42%,
+      rgba(10, 29, 20, 0.12) 100%
+    );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  color: #8a907f;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.eyebrow > span:first-child {
+  width: 24px;
+  height: 1px;
+  background: #b69a72;
+  flex-shrink: 0;
+}
+
+.hero-eyebrow {
+  color: #e8d8bd;
+}
+
+.hero h1 {
+  max-width: 750px;
+
+  margin-top: 29px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 6.5vw, 82px);
+  font-weight: 500;
+  line-height: 1.12;
+
+  letter-spacing: -1.8px;
+}
+
+.hero h1 em {
+  color: var(--beige);
+  font-weight: 500;
+}
+
+.hero-description {
+  max-width: 450px;
+
+  margin-top: 25px;
+
+  color: rgba(255,255,255,0.78);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 36px;
+}
+
+.button {
+  min-height: 52px;
+  padding: 0 23px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.button-beige {
+  background: var(--beige);
+  color: var(--green-dark);
+}
+
+.button-beige:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.button-outline-light {
+  color: white;
+  border: 1px solid rgba(255,255,255,0.42);
+}
+
+.button-outline-light:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: white;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 64px;
+
+  color: rgba(255,255,255,0.65);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.note-line {
+  height: 1px;
+  width: 35px;
+  background: var(--beige);
+}
+
+.hero-price {
+  position: absolute;
+  right: max(40px, calc((100% - 1200px) / 2));
+  bottom: 80px;
+  z-index: 3;
+
+  width: 230px;
+  padding: 24px;
+
+  background: rgba(250, 249, 245, 0.94);
+  color: var(--green);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  color: #82867a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+
+.hero-price strong {
+  margin-top: 5px;
+
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.price-period {
+  margin-top: 2px;
+  color: #797e74;
+  font-size: 11px;
+}
+
+.hero-index {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: white;
+}
+
+.hero-index i {
+  width: 45px;
+  height: 1px;
+  background: var(--beige);
+}
+
+
+/* ==========================================
+   5. QUICK FACTS
+========================================== */
+
+.quick-facts {
+  min-height: 145px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.fact-item {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.fact-number {
+  color: var(--green);
+
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.fact-label {
+  margin-top: 4px;
+
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+}
+
+.fact-divider {
+  height: 48px;
+  width: 1px;
+  background: var(--border);
+}
+
+
+/* ==========================================
+   6. ABOUT SECTION
+========================================== */
+
+.about {
+  background: var(--cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 100px;
+
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  padding-bottom: 30px;
+}
+
+.about-photo {
+  width: 100%;
+  height: 500px;
+
+  background-image: url("images/lorong_kost.jpeg");
+
+  background-size: cover;
+  background-position: center;
+
+  box-shadow: var(--shadow);
+}
+
+.photo-caption {
+  position: absolute;
+  left: 24px;
+  bottom: 53px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 11px 15px;
+
+  background: white;
+
+  color: var(--green);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.caption-dot {
+  width: 6px;
+  height: 6px;
+  background: #78936c;
+  border-radius: 50%;
+}
+
+.about-stamp {
+  position: absolute;
+  right: -25px;
+  bottom: 0;
+
+  width: 125px;
+  height: 125px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--green);
+  color: white;
+
+  border-radius: 50%;
+
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+
+  box-shadow: var(--shadow);
+}
+
+.about-stamp em {
+  color: var(--beige);
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.about-copy {
+  padding: 20px 0;
+}
+
+.about-copy h2,
+.section-heading h2,
+.location-copy h2 {
+  margin-top: 22px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: var(--green);
+  letter-spacing: -1px;
+}
+
+.about-copy h2 em,
+.section-heading h2 em,
+.location-copy h2 em {
+  color: #9a835d;
+}
+
+.body-copy {
+  margin-top: 24px;
+
+  font-size: 13px;
+  line-height: 2;
+
+  color: #596057;
+}
+
+.muted-copy {
+  margin-top: 13px;
+  color: #858a81;
+}
+
+.text-link {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  padding-bottom: 8px;
+  margin-top: 26px;
+
+  border-bottom: 1px solid #a9ae9f;
+
+  color: var(--green);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: var(--transition);
+}
+
+.text-link:hover {
+  color: #9a835d;
+  gap: 21px;
+  border-color: #9a835d;
+}
+
+
+/* ==========================================
+   7. ROOMS SECTION
+========================================== */
+
+.rooms {
+  background: #f0eee7;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+
+  margin-bottom: 48px;
+}
+
+.section-intro {
+  max-width: 460px;
+  margin-top: 17px;
+
+  color: #777f73;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.heading-price {
+  padding: 22px 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: white;
+  border-left: 3px solid var(--green);
+
+  min-width: 210px;
+}
+
+.heading-price span {
+  color: #84887f;
+  font-size: 10px;
+}
+
+.heading-price strong {
+  margin-top: 5px;
+
+  color: var(--green);
+  font-family: var(--font-heading);
+  font-size: 24px;
+}
+
+.heading-price small {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.room-card {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+  border: none;
+
+  background: white;
+  text-align: left;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  box-shadow: 0 5px 20px rgba(20,40,28,0.03);
+
+  transition: var(--transition);
+}
+
+.room-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.room-photo {
+  display: block;
+
+  width: 100%;
+  height: 230px;
+
+  background-size: cover;
+  background-position: center;
+
+  transition: transform 0.7s ease;
+}
+
+.room-card:hover .room-photo {
+  transform: scale(1.06);
+}
+
+.room-photo-1 {
+  background-image: url("images/ruang_istirahat2.jpeg");
+}
+
+.room-photo-2 {
+  background-image: url("images/ruang_istirahat3.jpeg");
+}
+
+.room-photo-3 {
+  background-image: url("images/ruang_istirahat4.jpeg");
+}
+
+.room-photo-4 {
+  background-image: url("images/ruang_istirahat1.jpeg");
+}
+
+.room-card-bottom {
+  min-height: 80px;
+  padding: 15px 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: relative;
+  z-index: 1;
+
+  background: white;
+}
+
+.room-card-bottom > span:first-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card-bottom small {
+  font-size: 8px;
+  color: #989d92;
+  letter-spacing: 1.2px;
+}
+
+.room-card-bottom strong {
+  margin-top: 3px;
+
+  color: var(--green);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.room-arrow {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  color: var(--green);
+  font-size: 15px;
+
+  transition: var(--transition);
+}
+
+.room-card:hover .room-arrow {
+  background: var(--green);
+  color: white;
+}
+
+.rooms-foot {
+  margin-top: 27px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.rooms-foot p {
+  max-width: 650px;
+  color: #85897f;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.rooms-foot p strong {
+  color: var(--green);
+}
+
+
+/* ==========================================
+   8. FACILITIES SECTION
+========================================== */
+
+.facilities {
+  background: var(--green-dark);
+  color: white;
+}
+
+.facilities-wrap {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 110px;
+  align-items: center;
+}
+
+.eyebrow-light {
+  color: #c8c5af;
+}
+
+.facilities-heading h2 {
+  margin-top: 25px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 4.3vw, 55px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.facilities-heading h2 em {
+  color: var(--beige);
+}
+
+.facilities-heading > p:last-child {
+  margin-top: 24px;
+
+  color: rgba(255,255,255,0.6);
+  font-size: 12px;
+}
+
+.facility-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.facility-item {
+  min-height: 115px;
+  padding: 23px 0;
+
+  display: grid;
+  grid-template-columns: 40px 60px 1fr 20px;
+  align-items: center;
+  gap: 15px;
+
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+
+  transition: var(--transition);
+}
+
+.facility-item:first-child {
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.facility-item:hover {
+  padding-left: 10px;
+}
+
+.facility-count {
+  color: #a5a995;
+  font-size: 10px;
+}
+
+.facility-icon {
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(232,216,189,0.35);
+  border-radius: 50%;
+
+  color: var(--beige);
+  font-size: 25px;
+}
+
+.facility-item h3 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.facility-item p {
+  margin-top: 3px;
+  color: rgba(255,255,255,0.57);
+  font-size: 10px;
+}
+
+.facility-plus {
+  color: var(--beige);
+  font-size: 19px;
+}
+
+
+/* ==========================================
+   9. GALLERY SECTION
+========================================== */
+
+.gallery {
+  background: var(--cream);
+}
+
+.gallery-heading {
+  align-items: end;
+}
+
+.gallery-side-note {
+  color: #a5a99d;
+  font-size: 9px;
+  line-height: 1.9;
+  letter-spacing: 1.3px;
+  text-align: right;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr;
+  gap: 17px;
+  align-items: start;
+}
+
+.gallery-tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--beige-light);
+}
+
+.gallery-tile:nth-child(2) {
+  margin-top: 55px;
+}
+
+.gallery-tile:nth-child(3) {
+  margin-top: 110px;
+}
+
+.gallery-image {
+  height: 290px;
+  width: 100%;
+
+  background-size: cover;
+  background-position: center;
+
+  transition: transform 0.8s ease;
+}
+
+.gallery-large .gallery-image {
+  height: 390px;
+}
+
+.gallery-tile:hover .gallery-image {
+  transform: scale(1.055);
+}
+
+.gallery-image-1 {
+  background-image: url("images/ruangan_masuk.jpeg");
+}
+
+.gallery-image-2 {
+  background-image: url("images/tingkat2.jpeg");
+}
+
+.gallery-image-3 {
+  background-image: url("images/pagar.jpeg");
+}
+
+.gallery-tile > span {
+  display: block;
+  padding: 14px 16px;
+
+  color: var(--green);
+  background: white;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.image-disclaimer {
+  margin-top: 30px;
+
+  color: #9a9d94;
+  font-size: 10px;
+  font-style: italic;
+}
+
+
+/* ==========================================
+   10. LOCATION SECTION
+========================================== */
+
+.location-contact {
+  background: #f0eee7;
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.location-copy h2 {
+  font-size: 52px;
+}
+
+.map-card {
+  min-height: 405px;
+
+  position: relative;
+  overflow: hidden;
+
+  background: #e5e9dc;
+}
+
+.map-pattern {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(30deg, transparent 48%, rgba(255,255,255,0.75) 49%, rgba(255,255,255,0.75) 52%, transparent 53%),
+    linear-gradient(110deg, transparent 48%, rgba(255,255,255,0.7) 49%, rgba(255,255,255,0.7) 52%, transparent 53%),
+    linear-gradient(160deg, #e7ebdf, #dbe4d1);
+}
+
+.map-road {
+  position: absolute;
+  display: block;
+
+  height: 17px;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(190,198,180,0.35);
+}
+
+.road-one {
+  top: 45%;
+  left: -10%;
+  width: 130%;
+  transform: rotate(-17deg);
+}
+
+.road-two {
+  top: 42%;
+  left: 25%;
+  width: 95%;
+  transform: rotate(65deg);
+}
+
+.road-three {
+  top: 70%;
+  left: -12%;
+  width: 90%;
+  transform: rotate(18deg);
+}
+
+.map-block {
+  position: absolute;
+  display: block;
+
+  background: rgba(171,188,155,0.4);
+  border-radius: 9px;
+}
+
+.block-one {
+  top: 13%;
+  left: 10%;
+  width: 90px;
+  height: 55px;
+}
+
+.block-two {
+  right: 12%;
+  top: 16%;
+  width: 110px;
+  height: 75px;
+}
+
+.block-three {
+  left: 18%;
+  bottom: 10%;
+  width: 130px;
+  height: 65px;
+}
+
+.map-pin {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--green);
+}
+
+.map-pin > span {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--green);
+  color: white;
+
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+
+  font-size: 22px;
+  box-shadow: var(--shadow);
+}
+
+.map-pin > span {
+  line-height: 1;
+}
+
+.map-pin > strong {
+  padding: 7px 13px;
+
+  background: white;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+
+  font-size: 11px;
+}
+
+.map-caption {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.85);
+
+  color: #61705c;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.map-link {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+
+  padding: 12px 17px;
+
+  background: var(--green);
+  color: white;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  transition: var(--transition);
+}
+
+.map-link:hover {
+  background: var(--green-dark);
+  transform: translateY(-3px);
+}
+
+
+/* ==========================================
+   11. CONTACT BANNER
+========================================== */
+
+.contact-banner {
+  padding: 80px 0;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(12,39,26,0.97),
+      rgba(29,65,45,0.93)
+    );
+
+  color: white;
+}
+
+.contact-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.contact-inner h2 {
+  margin-top: 20px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(38px, 5vw, 57px);
+  font-weight: 500;
+  line-height: 1.16;
+}
+
+.contact-inner > div > p:last-child {
+  margin-top: 17px;
+
+  color: rgba(255,255,255,0.65);
+  font-size: 12px;
+}
+
+.contact-button {
+  flex-shrink: 0;
+  min-height: 58px;
+}
+
+.whatsapp-symbol {
+  font-size: 18px;
+}
+
+
+/* ==========================================
+   12. FOOTER
+========================================== */
+
+.site-footer {
+  padding: 50px 0 20px;
+  background: #0d271c;
+  color: white;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+
+  padding-bottom: 38px;
+}
+
+.brand-footer .brand-mark,
+.brand-footer .brand-copy strong {
+  color: white;
+}
+
+.brand-footer .brand-copy small {
+  color: rgba(255,255,255,0.52);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.footer-links a,
+.footer-wa {
+  color: rgba(255,255,255,0.72);
+  font-size: 10px;
+  transition: var(--transition);
+}
+
+.footer-links a:hover,
+.footer-wa:hover {
+  color: var(--beige);
+}
+
+.footer-bottom {
+  padding-top: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top: 1px solid rgba(255,255,255,0.13);
+
+  color: rgba(255,255,255,0.45);
+  font-size: 9px;
+}
+
+.footer-bottom a {
+  transition: var(--transition);
+}
+
+.footer-bottom a:hover {
+  color: var(--beige);
+}
+
+
+/* ==========================================
+   13. FLOATING WHATSAPP
+========================================== */
+
+.floating-whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 900;
+
+  min-width: 55px;
+  height: 55px;
+  padding: 0 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  background: #1e9c5a;
+  color: white;
+
+  border-radius: 40px;
+
+  box-shadow: 0 8px 28px rgba(20,100,60,0.25);
+
+  transition: var(--transition);
+}
+
+.floating-whatsapp span {
+  font-size: 20px;
+}
+
+.floating-whatsapp small {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-5px);
+  background: #148349;
+  box-shadow: 0 12px 28px rgba(20,100,60,0.3);
+}
+
+
+/* ==========================================
+   14. LIGHTBOX GALERI
+========================================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  padding: 50px 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(8, 18, 12, 0.94);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: var(--transition);
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: min(900px, 90vw);
+  max-height: 75vh;
+
+  object-fit: contain;
+
+  transform: scale(0.94);
+  transition: var(--transition);
+}
+
+.lightbox.active img {
+  transform: scale(1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+
+  width: 45px;
+  height: 45px;
+
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+
+  color: white;
+  font-size: 27px;
+
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: white;
+  color: var(--green);
+}
+
+.lightbox p {
+  margin-top: 17px;
+  color: white;
+  font-size: 12px;
+}
+
+
+/* ==========================================
+   15. SCROLL ANIMATION
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ==========================================
+   16. HOVER ANIMATION
+========================================== */
+
+.nav-contact,
+.button,
+.text-link,
+.room-card,
+.facility-item,
+.map-link,
+.floating-whatsapp {
+  will-change: transform;
+}
+
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.06);
+  }
+}
+
+
+/* ==========================================
+   17. TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+  .container {
+    width: min(100% - 50px, 1000px);
+  }
+
+  .primary-nav {
+    gap: 18px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+
+  .nav-contact {
+    padding: 12px 14px;
+  }
+
+  .about-grid {
+    gap: 60px;
+  }
+
+  .facilities-wrap {
+    gap: 60px;
+  }
+
+  .location-grid {
+    gap: 50px;
+  }
+
+  .room-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .room-photo {
+    height: 280px;
+  }
+
+  .hero-price {
+    right: 25px;
+  }
+
+}
+
+
+/* ==========================================
+   18. SMALL TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+  .container {
+    width: calc(100% - 45px);
+  }
+
+  .site-header {
+    height: 75px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .primary-nav {
+    position: absolute;
+
+    top: 75px;
+    left: 0;
+
+    width: 100%;
+    padding: 20px 25px 27px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+
+    transition: var(--transition);
+  }
+
+  .primary-nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .nav-contact {
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  .menu-toggle.active span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .hero {
+    height: 730px;
+    min-height: 680px;
+  }
+
+  .hero-price {
+    right: 25px;
+    bottom: 35px;
+  }
+
+  .hero-index {
+    display: none;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .about-visual {
+    max-width: 580px;
+  }
+
+  .about-photo {
+    height: 440px;
+  }
+
+  .about-copy {
+    max-width: 650px;
+  }
+
+  .facilities-wrap {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .facilities-heading {
+    max-width: 580px;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .location-copy {
+    max-width: 580px;
+  }
+
+  .map-card {
+    min-height: 370px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-tile:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-tile:nth-child(2),
+  .gallery-tile:nth-child(3) {
+    margin-top: 0;
+  }
+
+  .gallery-large .gallery-image,
+  .gallery-image {
+    height: 280px;
+  }
+
+}
+
+
+/* ==========================================
+   19. MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .container {
+    width: calc(100% - 38px);
+  }
+
+  .section-space {
+    padding: 75px 0;
+  }
+
+  .announcement-bar {
+    gap: 8px;
+    flex-direction: column;
+
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-copy strong {
+    font-size: 17px;
+  }
+
+  .brand-copy small {
+    font-size: 7px;
+  }
+
+  .site-header {
+    height: 70px;
+  }
+
+  .primary-nav {
+    top: 70px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 770px;
+
+    align-items: flex-start;
+  }
+
+  .hero-image {
+    background-position: 60% center;
+  }
+
+  .hero-shade {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(10,29,20,0.88),
+        rgba(10,29,20,0.50)
+      );
+  }
+
+  .hero-content {
+    padding-top: 105px;
+    padding-bottom: 220px;
+  }
+
+  .hero-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .hero h1 {
+    margin-top: 23px;
+
+    font-size: clamp(43px, 11vw, 57px);
+    line-height: 1.13;
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    margin-top: 20px;
+    max-width: 340px;
+
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    margin-top: 27px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .button {
+    min-height: 49px;
+    width: 100%;
+    max-width: 290px;
+  }
+
+  .hero-note {
+    margin-top: 38px;
+    font-size: 9px;
+  }
+
+  .hero-price {
+    left: 19px;
+    right: auto;
+    bottom: 22px;
+
+    width: min(240px, calc(100% - 38px));
+    padding: 19px 22px;
+  }
+
+  .hero-price strong {
+    font-size: 25px;
+  }
+
+  .quick-facts {
+    padding: 27px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 0;
+  }
+
+  .fact-divider {
+    display: none;
+  }
+
+  .fact-number {
+    font-size: 22px;
+  }
+
+  .fact-label {
+    font-size: 9px;
+  }
+
+  .about-grid {
+    gap: 36px;
+  }
+
+  .about-photo {
+    height: 330px;
+  }
+
+  .about-stamp {
+    width: 94px;
+    height: 94px;
+    right: -5px;
+
+    font-size: 10px;
+  }
+
+  .about-stamp em {
+    font-size: 18px;
+  }
+
+  .photo-caption {
+    left: 10px;
+    bottom: 43px;
+
+    padding: 9px 11px;
+    font-size: 8px;
+  }
+
+  .about-copy h2,
+  .section-heading h2,
+  .location-copy h2 {
+    font-size: 38px;
+  }
+
+  .body-copy {
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+
+    margin-bottom: 32px;
+  }
+
+  .heading-price {
+    width: 100%;
+    padding: 16px 19px;
+  }
+
+  .heading-price strong {
+    font-size: 23px;
+  }
+
+  .section-intro {
+    font-size: 12px;
+  }
+
+  .room-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .room-photo {
+    height: 170px;
+  }
+
+  .room-card-bottom {
+    min-height: 68px;
+    padding: 10px;
+  }
+
+  .room-card-bottom small {
+    font-size: 7px;
+  }
+
+  .room-card-bottom strong {
+    font-size: 15px;
+  }
+
+  .room-arrow {
+    width: 27px;
+    height: 27px;
+    font-size: 12px;
+  }
+
+  .rooms-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .rooms-foot p {
+    font-size: 10px;
+  }
+
+  .facilities-wrap {
+    gap: 32px;
+  }
+
+  .facilities-heading h2 {
+    font-size: 39px;
+  }
+
+  .facility-item {
+    grid-template-columns: 25px 44px 1fr 14px;
+    gap: 9px;
+
+    padding: 19px 0;
+    min-height: 95px;
+  }
+
+  .facility-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .facility-item h3 {
+    font-size: 17px;
+  }
+
+  .facility-item p {
+    font-size: 9px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .gallery-tile:first-child {
+    grid-column: auto;
+  }
+
+  .gallery-large .gallery-image,
+  .gallery-image {
+    height: 235px;
+  }
+
+  .gallery-side-note {
+    font-size: 8px;
+    text-align: left;
+  }
+
+  .image-disclaimer {
+    font-size: 9px;
+    line-height: 1.8;
+  }
+
+  .location-grid {
+    gap: 30px;
+  }
+
+  .location-copy h2 {
+    font-size: 43px;
+  }
+
+  .map-card {
+    min-height: 300px;
+  }
+
+  .contact-banner {
+    padding: 65px 0;
+  }
+
+  .contact-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .contact-inner h2 {
+    font-size: 42px;
+  }
+
+  .contact-inner > div > p:last-child {
+    font-size: 11px;
+  }
+
+  .contact-button {
+    max-width: 100%;
+    font-size: 10px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 27px;
+
+    padding-bottom: 28px;
+  }
+
+  .footer-links {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+
+    font-size: 8px;
+  }
+
+  .floating-whatsapp {
+    right: 14px;
+    bottom: 15px;
+
+    height: 48px;
+    min-width: 48px;
+    padding: 0 13px;
+  }
+
+  .floating-whatsapp span {
+    font-size: 18px;
+  }
+
+  .floating-whatsapp small {
+    font-size: 10px;
+  }
+
+  .lightbox {
+    padding: 35px 15px;
+  }
+
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 70vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 15px;
+  }
+
+}
+
+
+/* ==========================================
+   20. SMALL PHONE
+========================================== */
+
+@media (max-width: 380px) {
+
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .hero-description {
+    font-size: 11px;
+  }
+
+  .room-photo {
+    height: 145px;
+  }
+
+  .room-card-bottom strong {
+    font-size: 13px;
+  }
+
+  .facility-item {
+    grid-template-columns: 20px 38px 1fr 12px;
+    gap: 7px;
+  }
+
+  .facility-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+}
+
+
+/* ==========================================
+   21. REDUCE MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+/* GOOGLE MAPS INTERACTIVE */
+
+.map-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 405px;
+}
+
+.map-card iframe {
+  display: block;
+  width: 100%;
+  height: 405px;
+  border: 0;
+}
+
+.map-card .map-link {
+  z-index: 5;
+}
